@@ -30,6 +30,9 @@ a{color:#2F4A3B}a:hover{color:#3F6150}
 .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
 .pz{animation:pz linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
 }
+.cta{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:center;min-height:54px;background:#2F4A3B;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:400;letter-spacing:.14em;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .4s,transform .4s}
+.cta.on{opacity:1;transform:none;pointer-events:auto}
+.cta:hover{color:#FFFFFF}
 @media (prefers-reduced-motion: reduce){.fin,.cue,.rv,.pz{animation:none}}
 </style>
 
@@ -143,6 +146,7 @@ a{color:#2F4A3B}a:hover{color:#3F6150}
 
 <section style="max-width:640px;margin:0 auto;padding:96px 28px 0">
 <div class="rv" style="border:1px solid #C9D2CB;padding:32px 24px;display:flex;flex-direction:column;gap:12px">
+<img src="img/sheet.jpg" alt="価値観の見える化シート（三つ折りにしたときの表紙・説明・記入ページ）" style="display:block;width:100%;max-width:340px;margin:0 auto 12px">
 <p style="font-family:'Jost',sans-serif;font-weight:400;font-size:12px;letter-spacing:.3em;color:#3F6150">GIFT<span style="font-family:'Zen Kaku Gothic New',sans-serif;letter-spacing:.12em">｜受講者限定プレゼント</span></p>
 <h2 style="font-weight:400;font-size:21px;line-height:1.7;letter-spacing:.06em;color:#2F4A3B"><span style="background:linear-gradient(transparent 58%, #DDE8DF 58%);padding:0 2px">価値観の見える化シート</span></h2>
 <p style="font-size:14px;line-height:2">毎日使える、1日5分のふり返りシートです。A4・3枚で1週間分。印刷しても、iPadに複製して使っても。</p>
@@ -173,18 +177,26 @@ a{color:#2F4A3B}a:hover{color:#3F6150}
 <div class="rv" style="display:flex;flex-direction:column;align-items:stretch;gap:18px;margin-top:8px;text-align:center">
 <p style="font-size:15px;line-height:2">自分のことは、わかっているようで<br>意外とわかっていない。<br>その最初のきっかけになる90分を。</p>
 <a href="https://buy.stripe.com/fZubIUfsQfTE9fEbtR7Re00" style="display:flex;align-items:center;justify-content:center;min-height:60px;padding:0 24px;background:#FFFFFF;color:#2F4A3B;text-decoration:none;font-size:16px;font-weight:400;letter-spacing:.14em">お申し込み・お支払いへ</a>
-<p style="font-size:13px;line-height:1.9;color:#DDE8DF;text-align:left">お支払いが完了すると、LINEオープンチャットの参加ページに移動します。Zoomのリンクや資料はオープンチャットでお送りしますので、必ずご参加ください。</p>
+<p style="font-size:13px;line-height:1.9;color:#DDE8DF;text-align:left">お支払いが完了すると、LINEオープンチャットの参加ページに移動します。Zoomのリンクや資料はオープンチャットでお送りしますので、必ずご参加ください（ニックネームでの参加でOKです）。</p>
+<p style="font-size:13px;line-height:1.9;color:#DDE8DF;text-align:left">ご不明な点は、Instagram（<a href="https://www.instagram.com/ayaka___kurashi/" style="color:#FFFFFF">@ayaka___kurashi</a>）のDMからお気軽にお問い合わせください。</p>
 </div>
 </div>
 </section>
 
-<footer style="padding:36px 24px 44px;text-align:center;display:flex;flex-direction:column;gap:6px;background:#FFFFFF">
+<footer style="padding:36px 24px 110px;text-align:center;display:flex;flex-direction:column;gap:6px;background:#FFFFFF">
 <p style="font-size:12px;letter-spacing:.1em;color:#6A6C68">わたしの解像度 ｜ <span style="font-family:'Jost',sans-serif">Bring Myself into Focus</span></p>
 <p style="font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.1em;color:#6A6C68">@ayaka___kurashi</p>
 <p style="margin-top:10px;font-size:11px;letter-spacing:.06em"><a href="tokushoho/" style="color:#6A6C68">特定商取引法に基づく表記</a></p>
 </footer>
 
 </main>
+<a class="cta" id="cta" href="#apply">お申し込みはこちら</a>
 </div>
+<script>
+(function(){var c=document.getElementById('cta'),a=document.getElementById('apply'),inApply=false;
+if('IntersectionObserver' in window&&a){new IntersectionObserver(function(e){inApply=e[0].isIntersecting;u();},{threshold:0.05}).observe(a);}
+function u(){c.classList.toggle('on',window.scrollY>window.innerHeight*0.5&&!inApply);}
+window.addEventListener('scroll',u,{passive:true});u();})();
+</script>
 </body>
 </html>
