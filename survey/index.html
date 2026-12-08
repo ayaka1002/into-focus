@@ -246,6 +246,17 @@ footer a{color:#6A6C68;text-decoration:none}
       </fieldset>
 
 
+      <fieldset class="q">
+        <legend><span class="qn">Q8</span>Q2・Q4などに書いてくれた感想を、LPやInstagramで紹介してもいいですか？<span class="req">必須</span></legend>
+        <p class="hint">紹介するときは、お名前ではなくニックネームか匿名にします</p>
+        <div class="chips">
+          <label><input type="radio" name="quote_ok" value="ニックネームで紹介OK"><span>ニックネームで紹介OK</span></label>
+          <label><input type="radio" name="quote_ok" value="匿名なら紹介OK"><span>匿名なら紹介OK</span></label>
+          <label><input type="radio" name="quote_ok" value="紹介しないでほしい"><span>紹介しないでほしい</span></label>
+        </div>
+        <input type="text" name="nickname" placeholder="ニックネーム（ニックネームで紹介OKの方）" autocomplete="nickname">
+      </fieldset>
+
       <p class="err" id="err" role="alert"></p>
       <button class="submit" type="submit" id="btn">送信して、シートを受け取る</button>
     </form>
@@ -318,7 +329,8 @@ const DEFAULT_SESSION = '2026.12.08 yohaku toiro';
       [fd.getAll('good').length === 0, 'good', 'Q2のよかったところを1つ以上選んでください。'],
       [fd.getAll('worry').length === 0, 'worry', 'Q3の参加前の悩みを1つ以上選んでください。'],
       [!(fd.get('can_now') || '').toString().trim(), 'can_now', 'Q4をひとことだけ書いてください。'],
-      [!fd.get('pace'), 'pace', 'Q5の内容の量・ペースを選んでください。']
+      [!fd.get('pace'), 'pace', 'Q5の内容の量・ペースを選んでください。'],
+      [!fd.get('quote_ok'), 'quote_ok', 'Q8の感想の紹介について選んでください。']
     ].find(x => x[0]);
     if (need) {
       err.textContent = need[2];
@@ -329,7 +341,7 @@ const DEFAULT_SESSION = '2026.12.08 yohaku toiro';
     lastText = [ (fd.get('can_now')||'').toString().trim(), (fd.get('good_detail')||'').toString().trim(), (fd.get('feedback')||'').toString().trim() ].filter(Boolean).join('\n');
     try { localStorage.setItem('wk-survey-text', lastText); } catch(e) {}
     const body = new URLSearchParams();
-    ['session','satisfaction','good_detail','worry_detail','can_now','pace','themes_other','feedback'].forEach(k => body.append(k, (fd.get(k) || '').toString().trim()));
+    ['session','satisfaction','good_detail','worry_detail','can_now','pace','themes_other','feedback','quote_ok','nickname'].forEach(k => body.append(k, (fd.get(k) || '').toString().trim()));
     ['good','worry','themes'].forEach(k => body.append(k, fd.getAll(k).join('、')));
     btn.disabled = true; btn.textContent = '送信しています…';
     try {
