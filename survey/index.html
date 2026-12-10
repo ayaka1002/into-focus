@@ -50,10 +50,26 @@ h2{font-weight:400;font-size:20px;line-height:1.7;letter-spacing:.08em;margin:12
 .video .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:2;color:#6A6C68;padding:24px}
 .note{font-size:12px;line-height:1.9;color:#6A6C68;margin-top:14px;letter-spacing:.04em}
 
-/* gift preview */
-.gift{display:flex;flex-direction:column;gap:20px;margin:0 0 40px;padding:24px;background:#FFFFFF;border-radius:6px}
-.gift img{width:100%;height:auto;display:block}
-.gift p{font-size:13px;line-height:2;color:#3F403D;letter-spacing:.04em}
+/* worksheet (講座で使ったもの) */
+.ws{margin-top:40px;padding:26px 24px;background:#FFFFFF;border:1px solid #D9DDD8;border-radius:6px}
+.ws-t{font-weight:500;font-size:16px;line-height:1.7;letter-spacing:.06em;margin:8px 0 10px}
+.ws-s{font-size:13px;line-height:2;color:#3F403D;letter-spacing:.04em}
+.ws-b{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:18px;border:1px solid #2F4A3B;border-radius:999px;color:#2F4A3B;text-decoration:none;font-size:14px;letter-spacing:.1em}
+.ws-n{font-size:12px;line-height:1.9;color:#6A6C68;margin-top:14px;letter-spacing:.04em}
+
+/* gift (アンケートのお礼) */
+.giftsec{background:#2F4A3B;color:#FFFFFF}
+.giftsec .en{color:#BFD3C4}
+.giftsec h2{margin-bottom:20px}
+.giftsec .tx{color:#E6ECE7}
+.tag{display:inline-block;font-size:11px;letter-spacing:.14em;color:#2F4A3B;background:#DDE8DF;border-radius:999px;padding:4px 12px;margin:12px 0 4px}
+.gift{margin:28px 0 0;padding:18px;background:#FFFFFF;border-radius:6px}
+.gift img{width:100%;height:auto;display:block;border-radius:3px}
+.gift p{font-size:13px;line-height:2;color:#3F403D;letter-spacing:.04em;margin-top:14px}
+.steps{list-style:none;margin:28px 0 0;border-top:1px solid rgba(255,255,255,.25)}
+.steps li{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.25);font-size:14px;line-height:1.9;letter-spacing:.05em}
+.steps b{font-family:'Jost',sans-serif;font-weight:400;color:#BFD3C4;flex:none}
+.gift-b{display:flex;align-items:center;justify-content:center;min-height:58px;margin-top:28px;border-radius:999px;background:#FFFFFF;color:#2F4A3B;text-decoration:none;font-size:15px;font-weight:500;letter-spacing:.12em}
 .mk{background:linear-gradient(transparent 62%,#DDE8DF 62%)}
 
 /* form */
@@ -82,6 +98,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:#3F6150;box-shad
 .submit{display:flex;align-items:center;justify-content:center;min-height:58px;width:100%;border:0;border-radius:999px;background:#2F4A3B;color:#FFFFFF;font:inherit;font-size:15px;letter-spacing:.14em;cursor:pointer;margin-top:4px}
 .submit[disabled]{opacity:.55;cursor:default}
 .err{font-size:13px;color:#9A4B3C;line-height:1.8;text-align:center;min-height:1em}
+[hidden]{display:none!important}
 .time{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#3F6150;border:1px solid #3F6150;border-radius:999px;padding:4px 12px;letter-spacing:.08em;margin-bottom:24px}
 
 /* done */
@@ -115,7 +132,7 @@ footer a{color:#6A6C68;text-decoration:none}
     <h1>今日は来てくれて、<br>ありがとうございました。</h1>
     <p class="s">わたしの解像度｜Bring Myself into Focus<br>アーカイブとアンケートのページです</p>
   </div></div>
-  <a class="jump" href="#survey">アンケートに答える（約3分）</a>
+  <a class="jump" href="#gift">アンケートに答えて、お礼のシートを受け取る</a>
 </header>
 
 <section>
@@ -143,8 +160,35 @@ footer a{color:#6A6C68;text-decoration:none}
   <div class="wrap">
     <p class="en rv">Archive</p>
     <h2 class="rv">今日のアーカイブ</h2>
+    <p class="time rv" id="limit" hidden></p>
     <div class="video rv" id="video"><p class="ph">アーカイブ動画は、準備ができしだい<br>このページに載せます。</p></div>
     <p class="note rv">ワークの時間もそのまま入っています。見返したいところだけ、ゆっくり見てもらえたらうれしいです。<br>※参加者さま限定のページです。リンクの共有はご遠慮ください。</p>
+
+    <div class="ws rv">
+      <p class="en">Worksheet</p>
+      <p class="ws-t">レッスンで使ったワークシート</p>
+      <p class="ws-s">講座の前にお送りしたものと同じPDF（16ページ）です。アーカイブを見ながら、もう一度書きこみたいときに使ってください。</p>
+      <a class="ws-b" href="https://drive.google.com/file/d/1mtdrSvy5HIoLFkLqhhG6yI3mYdPsX3YP/view" target="_blank" rel="noopener">ワークシートを開く（PDF）</a>
+      <p class="ws-n">※アンケートのお礼の「価値観の見える化シート」とは別のものです。お礼のシートは、このすぐ下からアンケートに答えると受け取れます。</p>
+    </div>
+  </div>
+</section>
+
+<section class="giftsec" id="gift">
+  <div class="wrap">
+    <p class="en rv">Gift</p>
+    <p class="tag rv">参加者さま限定のお礼</p>
+    <h2 class="rv">アンケートに答えると<br>「価値観の見える化シート」が<br>受け取れます</h2>
+    <p class="tx rv">レッスンが終わったあとも、ひとりで気持ちを整理し続けられるように。毎日使えるシートをつくりました。</p>
+    <div class="gift rv">
+      <img src="../img/sheet.jpg" alt="価値観の見える化シート（A4・3枚）" width="1200" height="800">
+      <p>毎日のちょっとした出来事から、自分の価値観を深掘りできるシート。A4・3枚で1週間分です。1日5分、暮らしをふり返る時間に使ってみてください。</p>
+    </div>
+    <ol class="steps rv">
+      <li><b>01</b>下のアンケートに答える（約3分）</li>
+      <li><b>02</b>送信後の画面から、シートのPDFを受け取る</li>
+    </ol>
+    <a class="gift-b rv" id="giftBtn" href="#survey">アンケートに答える</a>
   </div>
 </section>
 
@@ -153,12 +197,7 @@ footer a{color:#6A6C68;text-decoration:none}
     <p class="en rv">Survey</p>
     <h2 class="rv">アンケートのお願い</h2>
     <p class="time rv">約3分・選ぶだけの質問が中心です</p>
-    <p class="tx rv">いただいた声は、これからのレッスンづくりに大切に使わせていただきます。答えてくださった方には、お礼として<span class="mk">「価値観の見える化シート」</span>をお渡しします。</p>
-
-    <div class="gift rv" style="margin-top:28px;background:#F3F4F2">
-      <img src="../img/sheet.jpg" alt="価値観の見える化シート（A4・3枚）" width="1200" height="800">
-      <p>毎日のちょっとした出来事から、自分の価値観を深掘りできるシート。A4・3枚で1週間分です。1日5分、暮らしをふり返る時間に使ってみてください。</p>
-    </div>
+    <p class="tx rv">いただいた声は、これからのレッスンづくりに大切に使わせていただきます。送信すると、お礼の<span class="mk">「価値観の見える化シート」</span>を受け取れる画面に進みます。</p>
 
     <form id="f" novalidate>
       <input type="hidden" name="session" id="session">
@@ -285,10 +324,15 @@ footer a{color:#6A6C68;text-decoration:none}
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyscTT7iqV3_uoe0xuYA9kjVX_os2pT_fTqp0_CZpDeKbjIRG_KQ_qD1XHzC3oJtKHu/exec';
 const YOUTUBE_ID = 'fWgcbY96Mws';
 const DEFAULT_SESSION = '2026.12.08 yohaku toiro';
+// 視聴期限（開催回ごと。講座から30日間）
+const LIMITS = { '2026.12.23': '2027年1月22日（金）' };
 
 (function(){
   const q = new URLSearchParams(location.search);
-  document.getElementById('session').value = q.get('s') || DEFAULT_SESSION;
+  const session = q.get('s') || DEFAULT_SESSION;
+  document.getElementById('session').value = session;
+  const limit = LIMITS[session];
+  if (limit) { const el = document.getElementById('limit'); el.textContent = '視聴期限：' + limit + 'まで'; el.hidden = false; }
   if (YOUTUBE_ID) {
     document.getElementById('video').innerHTML =
       '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(YOUTUBE_ID) +
@@ -309,6 +353,9 @@ const DEFAULT_SESSION = '2026.12.08 yohaku toiro';
   function showDone(){
     f.style.display = 'none';
     document.querySelectorAll('#survey .time, #survey .gift, #survey > .wrap > .tx, #survey > .wrap > h2, #survey > .wrap > .en').forEach(el => el.style.display = 'none');
+    const gb = document.getElementById('giftBtn');
+    gb.href = 'files/kachikan-mieruka-sheet.pdf'; gb.setAttribute('download', ''); gb.textContent = 'シートを受け取る（PDF）';
+    document.querySelector('#gift .steps').style.display = 'none';
     done.classList.add('on');
     done.focus({preventScroll:true});
     document.getElementById('survey').scrollIntoView({behavior:'smooth'});
