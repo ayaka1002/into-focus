@@ -322,7 +322,11 @@ footer a{color:#6A6C68;text-decoration:none}
 <script>
 // ▼ 設定（Apps Scriptのウェブアプリ URL と YouTube の動画ID）
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyscTT7iqV3_uoe0xuYA9kjVX_os2pT_fTqp0_CZpDeKbjIRG_KQ_qD1XHzC3oJtKHu/exec';
-const YOUTUBE_ID = 'fWgcbY96Mws';
+// アーカイブ動画（開催回ごと。?s= の値で出し分け。空なら「準備ができしだい」と表示）
+const VIDEOS = {
+  '2026.12.08 yohaku toiro': 'fWgcbY96Mws',
+  '2026.12.23': ''
+};
 const DEFAULT_SESSION = '2026.12.08 yohaku toiro';
 // 視聴期限（開催回ごと。講座から30日間）
 const LIMITS = { '2026.12.23': '2027年1月22日（金）' };
@@ -333,6 +337,7 @@ const LIMITS = { '2026.12.23': '2027年1月22日（金）' };
   document.getElementById('session').value = session;
   const limit = LIMITS[session];
   if (limit) { const el = document.getElementById('limit'); el.textContent = '視聴期限：' + limit + 'まで'; el.hidden = false; }
+  const YOUTUBE_ID = VIDEOS[session] || '';
   if (YOUTUBE_ID) {
     document.getElementById('video').innerHTML =
       '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(YOUTUBE_ID) +
